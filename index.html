@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Tapioka · Тренажёр бариста</title>
+<style>
+:root{--ink:#222720;--muted:#687067;--bg:#f1f3ed;--paper:#fff;--green:#d9edbc;--line:#d9ddd4;--orange:#f5d3a7;--red:#a62c2c;--good:#326a39}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 16px;font-weight:650;touch-action:manipulation}button:hover{border-color:#8c9b83}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #628f43;outline-offset:2px}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.good{background:var(--green);border-color:#b5cf96}button.bad{background:#ffebe5;color:#8e3a30;border-color:#e8bdb1}button.active{background:var(--green);border-color:#a9c58a}main{max-width:1000px;margin:auto;padding:24px 20px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{font-size:19px;font-weight:800;letter-spacing:-.8px}.brand span{display:inline-block;background:var(--ink);color:white;border-radius:50%;width:25px;height:25px;text-align:center;line-height:25px;margin-right:5px}.muted{color:var(--muted)}.tiny{font-size:13px}.nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}.nav button{border:none;background:transparent;padding:10px 15px;font-size:14px}.nav button.active{background:var(--ink);color:white}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;border-radius:24px;padding:26px;background:var(--green);margin-bottom:20px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:.99;letter-spacing:-2px;margin:0 0 12px}.hero p{max-width:42ch;margin:0 0 16px}.hero .cup{width:100%;max-height:200px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:16px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{display:block;font-size:30px;letter-spacing:-1px}.stat small{color:var(--muted)}h2{letter-spacing:-.7px;font-size:25px;margin:0 0 10px}h3{margin:0 0 8px;font-size:18px}.progress{height:8px;background:#e4e8df;border-radius:10px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#6e9d50;transition:width .2s}.pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:5px 11px;font-size:13px;font-weight:650;background:white}.pill.cold{background:#e7f3ff;border-color:#c8dff7;color:#285c87}.pill.hot{background:#ffead7;border-color:#efd0ac;color:#93501d}.filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}.filter button{font-size:13px;padding:8px 11px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.recipe{padding:17px;background:white;border:1px solid var(--line);border-radius:16px}.recipe h3{font-size:18px;letter-spacing:-.3px}.recipe ol,.answer ol{list-style:none;padding:0;margin:13px 0 0;counter-reset:step}.recipe li,.answer li{counter-increment:step;display:flex;align-items:baseline;gap:9px;padding:6px 0;border-bottom:1px solid #edf0e9;font-size:14px}.recipe li:before,.answer li:before{content:counter(step);font-size:11px;color:var(--muted);width:17px;flex:none;font-variant-numeric:tabular-nums}.recipe li:last-child,.answer li:last-child{border-bottom:none}.amount{font-weight:760;margin-left:auto;white-space:nowrap;color:#35552a}.flash{text-align:center;min-height:275px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:22px 8px}.flash h2{font-size:clamp(30px,6vw,48px);line-height:1.05;letter-spacing:-1.5px;margin:8px 0}.answer{background:#f7f9f4;border-radius:17px;padding:18px;margin:12px 0}.answer li{font-size:16px;padding:8px 0}.rating{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.options button{text-align:left;min-height:58px}.options button.correct{background:var(--green);border-color:#a9c58a}.options button.wrong{background:#ffe9e4;border-color:#e7b5ad}.options button:disabled{opacity:1}.callout{background:#f8f2e3;padding:13px 15px;border-radius:12px;font-size:14px;margin:12px 0}.rule{background:#f7f9f4;border-radius:14px;padding:16px;margin-bottom:12px}.rule p{margin:5px 0}.empty{text-align:center;padding:25px}.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:white}.variant{margin:9px 0}.variant select{border:1px solid var(--line);padding:7px 9px;border-radius:8px;background:#fff;font-size:14px}.notice{border-left:3px solid #cc9c51;padding:5px 10px;margin:10px 0;font-size:13px;color:#805d24}.foot{font-size:12px;color:var(--muted);margin:20px 0}.hide{display:none!important}.key{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:4px}.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.plan div{border-top:2px solid #9cb98a;padding-top:10px}.plan b{display:block;margin-bottom:4px}.plan p{margin:0;color:var(--muted);font-size:14px}.recipe .note{font-size:12px;color:#805d24;margin:8px 0 0}.section-title{margin:22px 0 10px}.stage{font-size:13px;color:var(--muted);font-weight:600}.question{font-size:26px;line-height:1.2;letter-spacing:-.5px;margin:18px 0 6px}.feedback{font-weight:650}.feedback.ok{color:var(--good)}.feedback.no{color:var(--red)}@media(max-width:620px){main{padding:16px 12px 40px}.hero{padding:20px;grid-template-columns:1fr .48fr;gap:10px}.hero h1{font-size:36px}.hero .cup{max-height:150px}.panel{padding:17px}.stats{gap:6px}.stat{padding:12px 9px}.stat b{font-size:24px}.stat small{font-size:11px}.plan{grid-template-columns:1fr}.rating{grid-template-columns:1fr}.nav{gap:3px}.nav button{font-size:12px;padding:9px 8px}.options{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.key{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.recall-head{padding:12px 0 20px}.recall-head h2{font-size:clamp(28px,5vw,44px);margin:4px 0 10px;line-height:1.1;letter-spacing:-1px}.entry{width:100%;min-height:200px;resize:vertical;padding:15px 16px;border:1px solid var(--line);border-radius:14px;font:inherit;line-height:1.65;color:var(--ink);background:#fff}.assist{margin:12px 0}.assist summary{cursor:pointer;color:var(--muted);font-size:14px}.assist input{padding:10px;border:1px solid var(--line);border-radius:10px;min-width:0}.assist .row{margin-top:10px}.assist input:first-child{flex:1;min-width:160px}.assist input:nth-child(2){width:110px}.feedback-list{list-style:none;padding:0;margin:10px 0}.feedback-list li{border-bottom:1px solid #e6e9e2;padding:9px 0;display:flex;gap:8px;align-items:baseline}.feedback-list li:last-child{border:0}.status-icon{width:20px;flex:none}.result-head{padding:15px;background:#f3f8eb;border-radius:14px;margin:12px 0}.result-head.error{background:#fff2e8}.result-head h3{font-size:20px;margin:0 0 4px}.answer-key{margin-top:16px}.answer-key summary{cursor:pointer;font-weight:650}.entry-label{display:block;font-weight:650;margin-bottom:8px}.dose-field{width:100%;max-width:240px;border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:20px;margin:12px 0}.recall-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}@media(max-width:620px){.entry{min-height:190px}.assist input:nth-child(2){flex:1}.recall-actions button{flex:1}}
+/* Mobile: the ticket stays visible, while the action bar and navigation
+   occupy the bottom safe area on their respective screens. */
+.mobile-label,.tray-mobile{display:none}
+.quiz-drink{margin-top:20px}
+@media(max-width:620px){
+  :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
+  html{scroll-padding-top:140px;scroll-padding-bottom:110px}
+  body{overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+  main{padding:calc(14px + var(--safe-top)) 12px calc(88px + var(--safe-bottom));max-width:100%;overflow:clip}
+  header{margin-bottom:16px;gap:8px;flex-wrap:wrap}
+  .brand{font-size:18px}
+  #headcount{font-size:12px}
+  .desktop-label,.tray-desktop{display:none!important}
+  .mobile-label,.tray-mobile{display:block}
+  .nav{position:fixed;z-index:15;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:center;margin:0;padding:7px 8px calc(7px + var(--safe-bottom));border:0;border-top:1px solid var(--line);background:var(--paper)}
+  .nav button{min-height:48px;border-radius:10px;padding:5px 2px;font-size:12px;letter-spacing:-.25px}
+  button{min-height:44px;max-width:100%}
+  button,.pill{overflow-wrap:anywhere}
+  .panel{padding:16px;border-radius:18px;margin-bottom:12px;min-width:0}
+  .hero{padding:18px;grid-template-columns:minmax(0,1fr) minmax(0,88px);gap:10px;border-radius:20px;margin-bottom:12px}
+  .hero h1{font-size:clamp(27px,8vw,42px);line-height:1.02;letter-spacing:-1.25px}
+  .hero p{font-size:14px;margin-bottom:12px}
+  .hero .cup{max-height:120px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+  .stat{padding:12px 9px;min-width:0}
+  .stat b{font-size:clamp(20px,6vw,28px)}
+  .stat small{display:block;font-size:12px;line-height:1.3}
+  .filter{gap:6px;margin-bottom:14px}
+  .filter button{font-size:14px;min-height:44px;padding:8px 11px}
+  .panel>.row:not(.between):not(.round-actions){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .panel>.row:not(.between):not(.round-actions) button{width:100%;font-size:14px;padding:10px 8px}
+  .recipe{padding:15px;min-width:0}
+  .recipe h3{font-size:20px}
+  .recipe li,.answer li{align-items:start;gap:7px;min-width:0}
+  .recipe li>span:first-child,.answer li>span:first-child{min-width:0;flex:1}
+  .amount{white-space:normal;text-align:right;max-width:48%}
+  .recipe .variant select{width:100%;min-height:44px;font-size:16px}
+  .search{font-size:16px;min-height:48px}
+  .answer-key summary{min-height:44px;display:flex;align-items:center}
+  .answer-key summary::before{content:'›';margin-right:8px;transition:transform .15s}
+  .answer-key[open] summary::before{transform:rotate(90deg)}
+  .foot{margin:16px 0 0}
+  body[data-view="order"] header,body[data-view="order-result"] header,body[data-view="quiz-question"] header,body[data-view="quiz-result"] header,
+  body[data-view="order"] .nav,body[data-view="order-result"] .nav,body[data-view="quiz-question"] .nav,body[data-view="quiz-result"] .nav,
+  body[data-view="order"] .foot,body[data-view="order-result"] .foot,body[data-view="quiz-question"] .foot,body[data-view="quiz-result"] .foot{display:none}
+  body[data-view="order"] main,body[data-view="order-result"] main,body[data-view="quiz-question"] main,body[data-view="quiz-result"] main{padding:0 12px calc(100px + var(--safe-bottom));overflow:visible}
+  .round-panel{padding:0 14px 14px;margin:0;border:0;border-radius:0;background:var(--paper);min-height:calc(100dvh - 100px - var(--safe-bottom))}
+  .round-ticket{position:sticky;top:0;z-index:5;background:var(--paper);padding:calc(8px + var(--safe-top)) 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .round-header{gap:6px;flex-wrap:nowrap}
+  .round-header .stage{line-height:1.3;font-size:12px;min-width:0}
+  .round-header button{padding:6px 9px;font-size:12px;flex:none;min-height:44px}
+  .round-ticket .progress{height:5px;margin:5px 0 12px}
+  .recall-head{padding:0}
+  .recall-head h2,.quiz-drink{font-size:clamp(23px,6.5vw,30px);line-height:1.12;margin:3px 0 8px;letter-spacing:-.7px}
+  .recall-head>.tiny{font-size:12px}
+  .pill{font-size:12px;padding:4px 9px}
+  .tray-mobile{margin:6px 0 18px;padding:10px 12px}
+  .tray-mobile h3{margin:0;font-size:16px}
+  .tray-mobile .row{gap:4px}
+  .tray-toggle{font-size:12px;padding:6px 9px;background:transparent;border-color:transparent;min-height:44px}
+  .tray-last{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px}
+  .tray-last span{min-width:0}
+  .tray-last button,.tray-mobile [data-remove]{width:44px;min-width:44px;height:44px;padding:0;font-size:20px;font-weight:500;flex:none}
+  .tray-mobile p{font-size:13px;margin:6px 0}
+  .tray-mobile ol{margin-top:4px}
+  .tray-mobile li{align-items:center;font-size:14px}
+  .tray-mobile li::before{width:12px}
+  .ingredient-title{margin:0 0 9px;font-size:17px;line-height:1.3}
+  .ingredient-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+  .ingredient-options button{font-size:14px;line-height:1.25;min-height:48px;padding:10px 8px;white-space:normal;text-align:left}
+  .ingredient-options.numeric-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ingredient-options.numeric-options button{font-size:19px;text-align:center}
+  .ingredient-options.numeric-options button:last-child{grid-column:1 / -1;font-size:14px}
+  .round-actions{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px calc(10px + var(--safe-bottom));margin:0;display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap}
+  .round-actions button{flex:1;min-width:0;min-height:48px;font-size:14px;padding:10px 8px}
+  .round-actions .primary{flex:1.25}
+  .round-actions button:only-child{flex:1}
+  .round-actions button:focus-visible{outline-offset:-3px}
+  .quiz-panel .round-ticket{margin-bottom:18px}
+  .question{font-size:22px;line-height:1.22;margin:12px 0}
+  .options{gap:8px;margin:12px 0;grid-template-columns:minmax(0,1fr)}
+  .options button{font-size:16px;min-height:50px;padding:12px 14px;line-height:1.3}
+  .desktop-answer{display:none}
+  .result-head{margin-top:0}
+  .feedback-list li>div{min-width:0}
+  .feedback{padding:10px 0;scroll-margin-top:155px}
+  .answer{padding:14px;margin-bottom:10px}
+  .answer li{font-size:14px}
+}
+@media(max-width:360px){
+  .nav button{font-size:11px}
+  .hero{grid-template-columns:minmax(0,1fr) 62px;gap:7px}
+  .hero h1{font-size:27px}
+  .round-panel{padding-left:10px;padding-right:10px}
+  .ingredient-options button{font-size:13px}
+  .round-actions button{font-size:13px}
+}
+</style></head>
+<body><main><header><div class="brand"><span>●</span> tapioka / тренажёр</div><span class="muted tiny" id="headcount"></span></header>
+<nav class="nav" aria-label="Режимы"><button data-page="home">Главная</button><button data-page="learn"><span class="desktop-label">Изучение</span><span class="mobile-label">Учить</span></button><button data-page="cards">Заказы</button><button data-page="quiz">Тест</button><button data-page="menu"><span class="desktop-label">Справочник</span><span class="mobile-label">Рецепты</span></button></nav>
+<section id="app"></section><footer class="foot">Рецепты по пяти фотографиям техкарт, предоставленным Игорем. Неуказанные количества не додуманы.</footer></main>
+<script>
+'use strict';
+// Steps use either ingredient names or name|amount. Different temperatures/volumes are explicit.
+const DATA=[];
+const split=s=>s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{let [name,amount]=x.split('|');return {name,amount:amount||''}});
+const add=(name,group,size,temp,steps,note='')=>DATA.push({id:DATA.length,name,group,size,temp,steps:split(steps),note});
+const both=(name,group,m,l,temps=['cold','hot'])=>{for(const size of ['M','L']){let recipe=size==='M'?m:l;if(!recipe)continue;for(const t of temps){add(name,group,size,t,typeof recipe==='function'?recipe(t):recipe)}}};
+const milk=t=>t==='hot'?'Горячее молоко':'Холодное молоко;Лёд';
+const e=size=>'Эспрессо|'+(size==='M'?20:30)+' мл';
+const coffee=(size,t,flavors,cap='Сырная шапка',tail='')=>['Тапиока',flavors,milk(t),e(size),cap,tail].filter(Boolean).join(';');
+const C='Кофе', A='Матча', B='Молочные', L='Лимонады', T='Листовой чай', S='Милкшейки';
+both('Попкорн',C,t=>coffee('M',t,'Сироп попкорн|'+(t==='cold'?30:20)),t=>coffee('L',t,'Сироп попкорн|'+(t==='cold'?50:40)));
+both('Солёная карамель',C,t=>coffee('M',t,'Сироп солёная карамель|20'),t=>coffee('L',t,'Сироп солёная карамель|'+(t==='cold'?30:20)));
+both('Дальгона',C,'Тапиока;Сироп баттерскотч|15;Лёд;Молоко;Кофейная шапка','Тапиока;Сироп баттерскотч|30;Лёд;Молоко;Кофейная шапка',['cold']);
+both('Взрывная карамель',C,t=>coffee('M',t,'Сироп шок печенье|20','Сырная шапка','Топпинг карамель;Взрывная карамель'),t=>coffee('L',t,'Сироп шок печенье|40','Сырная шапка','Карамельный соус;Взрывная карамель'));
+both('Мак',C,t=>coffee('M',t,'Сироп фисташка|10;Топпинг белый шок|10;Мак'),t=>coffee('L',t,'Сироп фисташка|20;Топпинг белый шок|10;Мак|1 ложка'));
+both('Кранч кофе',C,'Тапиока;Сироп солёная карамель|20;Топпинг карамель по стенкам|15;Лёд;Молоко;'+e('M')+';Сырная шапка;Воздушный рис','Тапиока;Сироп солёная карамель|20;Топпинг карамель по стенкам|30;Лёд;Молоко;'+e('L')+';Сырная шапка|1/3 порции;Воздушный рис',['cold']);
+both('Бамбл',C,'Тапиока;Сироп баттерскотч|10;Лёд;Апельсиновый сок;'+e('M'),'Тапиока;Сироп баттерскотч|20;Лёд;Апельсиновый сок;'+e('L'),['cold']);
+both('Банана',C,t=>coffee('M',t,'Сироп банан|10;Топпинг белый шок|10'),t=>coffee('L',t,'Сироп банан|20;Топпинг белый шок|10'));
+both('Розовая фисташка',C,t=>coffee('M',t,'Сироп фисташка|10;Сироп малина|5;Топпинг белый шок|10'),t=>coffee('L',t,'Сироп фисташка|20;Сироп малина|10;Топпинг белый шок|10'));
+both('Ореховый бархат',C,t=>coffee('M',t,'Сироп наткрекер|10','Ореховая шапка'),t=>coffee('L',t,'Сироп наткрекер|30','Ореховая шапка'));
+both('Брауни',C,'Тапиока;Сироп брауни|20;Лёд;Молоко;'+e('M')+';Шоколадная шапка;Посыпать какао',null,['cold']);
+both('Яблочный пирог',C,t=>coffee('M',t,'Сироп яблочный пирог|20','Сырная шапка','Посыпать печеньем;Топпинг карамель'),t=>coffee('L',t,'Сироп яблочный пирог|50','Сырная шапка','Посыпать печеньем;Топпинг карамель'));
+both('Пряная тыква',C,t=>coffee('M',t,'Сироп пряная тыква|20','Сырная шапка','Посыпать корицей;Топпинг карамель'),t=>coffee('L',t,'Сироп пряная тыква|30','Сырная шапка','Посыпать корицей;Топпинг карамель'));
+both('Клубничная матча',A,t=>'Тапиока;Сироп клубника|20;'+milk(t)+';Зелёная матча',t=>'Тапиока;Сироп клубника|'+(t==='cold'?30:20)+';'+(t==='cold'?'Холодное молоко|пол стакана;Лёд':'Горячее молоко|пол стакана')+';Зелёная матча');
+both('Матча белый шоколад',A,t=>'Тапиока;Топпинг белый шок|20;'+milk(t)+';Зелёная матча;Сырная шапка',t=>'Тапиока;Топпинг белый шок|30;'+milk(t)+';Зелёная матча;Сырная шапка');
+both('Ванильная матча',A,'Тапиока;Сироп ваниль|20;Лёд;Молоко;Синяя матча','Тапиока;Сироп ваниль|30;Лёд;Молоко|пол стакана;Синяя матча',['cold']);
+both('Банановая матча',A,'Тапиока;Сироп банан|20;Лёд;Молоко;Розовая матча','Тапиока;Сироп банан|30;Лёд;Молоко|пол стакана;Розовая матча',['cold']);
+for(const t of ['cold','hot']) add('Молочный манго',B,'L',t,'Тапиока;Сироп манго|10;Пюре манго|40;'+(t==='cold'?'Холодное молоко|пол стакана;Лёд':'Горячее молоко|пол стакана')+';Чай жасмин;Перемешать');
+add('Молочная малина',B,'L','cold','Тапиока;Сироп малина|10;Пюре малина|40;Лёд;Молоко|пол стакана;Чай жасмин;Перемешать');
+for(const t of ['cold','hot']) add('Таро',B,'L',t,'Тапиока;Сироп попкорн|10;В питчер: смесь таро|2 ложки;Молоко;Взбить;'+(t==='cold'?'Лёд;':'')+'Залить в стакан;Сырная шапка','На техкарте указан лёд; для горячего его отсутствие принято по общей логике.');
+for(const t of ['cold','hot']){add('Какао',B,'L',t,'Тапиока;Топпинг шоколад|30;Сироп брауни|30;Какао;Молоко;Взбить;Маршмеллоу;Посыпка;Топпинг','Примечание к сиропу и финальное украшение на фото читаются не полностью. Сверь на рабочем месте.');add('Вишнёвый какао',B,'L',t,'Тапиока;Топпинг вишня|30;Какао;Молоко;Взбить;Маршмеллоу;Посыпка;Топпинг','Примечание к сиропу и финальное украшение на фото читаются не полностью; сироп брауни для вишнёвого не подтверждён.')}
+const large=(name,group,steps,temp='cold',note='')=>add(name,group,'L',temp,steps,note);
+large('Дракон',L,'Джус маракуйя;Сироп феррари|20;Сироп манго|20;Сок лимона|20;Лёд;Минералка|пол стакана;Перемешать;Розовая матча');
+large('Дикая ягода',L,'Джус ягода;Сироп лесные ягоды|40;Сок лимона|20;Кандурин;Лёд;Минералка');
+large('Розовый кактус',L,'Джус личи;Сироп кактус|40;Сок лимона|20;Кандурин;Лёд;Минералка|пол стакана;Перемешать;Розовая матча');
+large('Лимон-черника',L,'Джус ягода;Сироп юдзу|50;Сок лимона|20;Лёд;Минералка|пол стакана;Перемешать;Синяя матча');
+large('Виноград Изабелла',L,'Джус ягода;Сироп виноград|50;Сок лимона|20;Кандурин;Лёд;Минералка');
+large('Барбариска',L,'Джус ягода;Сироп барбарис|50;Сок лимона|20;Кандурин;Лёд;Минералка');
+large('Фейхоа-клубника',L,'Джус ягода;Основа фейхоа-клубника|50;Сок лимона|20;Кандурин;Лёд;Минералка');
+large('Алоэ-малина',L,'Джус ягода;Основа алоэ-малина|50;Сок лимона|20;Кандурин;Лёд;Минералка');
+for(const t of ['cold','hot']) large('Тропический бум',T,'Джус маракуйя;Сироп ананас|20;Пюре маракуйя|30;Сок лимона|20;Семена чиа|1 ложка;Лайм|2 дольки;Апельсин|2 дольки;'+(t==='cold'?'Холодный чай жасмин;Лёд':'Горячий чай жасмин'),t);
+for(const t of ['cold','hot']) large('Жасмин-малина',T,'Тапиока;Пюре малина|50;'+(t==='cold'?'Сок лимона|20;':'')+'Семена чиа|1 ложка;Чай жасмин'+(t==='hot'?';Греть':''),t);
+large('Жасмин-фейхоа-клубника',T,'Джус ягода;Основа фейхоа-клубника|50;Сок лимона|20;Лёд;Чай жасмин');
+large('Жасмин-маракуйя',T,'Джус личи;Пюре маракуйя|50;Сок лимона|20;Семена чиа|1 ложка;Лёд;Чай жасмин');
+large('Жасмин-маракуйя-розмарин',T,'Джус маракуйя;Пюре маракуйя|50;Сок лимона|20;Ветка розмарина;Чай жасмин;Горячий','hot');
+large('Kitty',S,'Тапиока;Сироп попкорн|10;Лёд|3 кубика или без льда;Ванильная смесь;Звёздочки');
+large('Monkey',S,'Тапиока;Топпинг карамель по стенкам;Лёд|3 кубика или без льда;Банановая смесь;Звёздочки');
+large('Flamingo',S,'Тапиока;Сироп клубника|10;Топпинг белый шок|10;Лёд|3 кубика или без льда;Клубничная смесь;Звёздочки');
+large('Choco Teddy',S,'Тапиока;Сироп шок печенье|10;Лёд|3 кубика или без льда;Шоколадная смесь;Звёздочки');
+const groups=[C,A,B,L,T,S], names=[...new Set(DATA.map(d=>d.name))], app=document.querySelector('#app');
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tempLabel=t=>t==='cold'?'❄ Холодный':'♨ Горячий';
+const sizeLabel=s=>s==='M'?'M · 375 мл':'L · 500 мл';
+const tags=d=>'<span class="pill">'+sizeLabel(d.size)+'</span> <span class="pill '+d.temp+'">'+tempLabel(d.temp)+'</span>';
+const list=d=>'<ol>'+d.steps.map(s=>'<li><span>'+escapeHTML(s.name)+'</span>'+(s.amount?'<span class="amount">'+escapeHTML(s.amount)+'</span>':'')+'</li>').join('')+'</ol>'+(d.note?'<p class="notice">'+escapeHTML(d.note)+'</p>':'');
+let store={cards:{},quiz:{},attempts:0,correct:0};
+try{const old=JSON.parse(localStorage.getItem('tapioka-trainer-v1')||'null');if(old&&old.cards&&old.quiz)store=old}catch{}
+function save(){try{localStorage.setItem('tapioka-trainer-v1',JSON.stringify(store))}catch{}}
+store.recall=store.recall||{};
+const grade=d=>store.recall[d.id]?.level||0;
+const trainable=d=>!d.name.toLowerCase().includes('какао');
+const trainingPool=()=>pool().filter(trainable);
+let page='home',filter='Все',query='',cardQueue=[],card=null,revealed=false,cardCount=0,cardTotal=0,cardMode='all',question=null,answered=false,quizQueue=[],quizCount=0,quizCorrect=0,quizTotal=0,quizKind='mixed';
+const mastered=()=>DATA.filter(d=>trainable(d)&&grade(d)>=2).length;
+const needs=()=>DATA.filter(d=>trainable(d)&&grade(d)===-1).length;
+function pool(){return DATA.filter(d=>filter==='Все'||d.group===filter)}
+function title(d){return escapeHTML(d.name)}
+function setPage(p){page=p;filter='Все';query='';card=null;question=null;render();scrollMobileTop()}
+function filters(){return '<div class="filter">'+['Все',...groups].map(g=>'<button data-filter="'+escapeHTML(g)+'" class="'+(filter===g?'active':'')+'">'+escapeHTML(g)+'</button>').join('')+'</div>'}
+function render(){
+ const view=page==='cards'&&card?(recallResult?'order-result':'order'):page==='quiz'&&question?(answered?'quiz-result':'quiz-question'):page;
+ document.body.dataset.view=view;
+ document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});
+ document.querySelector('#headcount').textContent=names.length+' напитков · '+DATA.length+' вариантов';
+ if(page==='home')home();if(page==='learn')learn();if(page==='menu')menu();if(page==='cards')cards();if(page==='quiz')quiz();
+}
+function home(){app.innerHTML='<div class="hero"><div><h1>Выучи меню<br>за вечер.</h1><p>Сначала пойми схемы, затем приготовь заказ по памяти. Возвращайся к тому, что забывается.</p><button class="primary" data-go="cards">Собрать заказ</button></div><svg class="cup" viewBox="0 0 170 190" aria-hidden="true"><path d="M22 33h126l-13 140H35z" fill="#faf7e7" stroke="#222720" stroke-width="3"/><path d="M27 70h116l-5 58H32z" fill="#c79c67"/><path d="M28 92h114l-8 80H36z" fill="#f4dbac"/><path d="M25 33h120l-3 30H28z" fill="#fffdf4"/><path d="M16 33h138" stroke="#222720" stroke-width="8" stroke-linecap="round"/><path d="M104 33l15-24" stroke="#222720" stroke-width="8" stroke-linecap="round"/><g fill="#312c29"><circle cx="47" cy="158" r="7"/><circle cx="63" cy="163" r="7"/><circle cx="79" cy="151" r="7"/><circle cx="90" cy="165" r="7"/><circle cx="108" cy="153" r="7"/><circle cx="122" cy="163" r="7"/></g><circle cx="85" cy="108" r="20" fill="none" stroke="#222720" stroke-width="2"/><path d="M75 102h20m-20 7h20m-10 0v13" stroke="#222720" stroke-width="2"/></svg></div><div class="stats"><div class="stat"><b>'+mastered()+'/'+DATA.filter(trainable).length+'</b><small>рецептов проверено дважды</small></div><div class="stat"><b>'+needs()+'</b><small>нужно повторить</small></div><div class="stat"><b>'+(store.attempts?Math.round(store.correct/store.attempts*100)+'%':'—')+'</b><small>точность в тестах</small></div></div><div class="panel"><h2>План на сегодня</h2><div class="plan"><div><b>1. Разбери схемы · 15 мин</b><p>Группируй похожие напитки, найди общую основу и исключения.</p></div><div><b>2. Вспоминай · 30–45 мин</b><p>Собери заказ по памяти. Тренажёр сам проверит состав, дозировки и порядок.</p></div><div><b>3. Проверь себя · 20–30 мин</b><p>Перемешай напитки и дозировки. После перерыва повтори ошибки.</p></div></div><div class="row" style="margin-top:18px"><button data-go="cards" class="primary">Заказы</button><button data-go="quiz">Быстрый тест</button><button data-go="menu">Все рецепты</button></div></div><div class="panel"><h2>Два правила на всё меню</h2><div class="rule"><b>Эспрессо</b><p>M = <b>20 мл</b> · L = <b>30 мл</b></p></div><div class="rule"><b>Если написано 30/20</b><p>❄ 30 для холодного · ♨ 20 для горячего</p></div><p class="muted tiny">Цифры без единиц перенесены с техкарт как есть. Неуказанные порции (например, тапиока) не рассчитываются.</p></div>'}
+const rules={
+ [C]:['Основная схема','Тапиока → сироп/топпинг → молоко (горячее или холодное + лёд) → эспрессо → шапка.','Исключения: Дальгона с кофейной шапкой без отдельного эспрессо; Бамбл на апельсиновом соке без шапки; Кранч с карамелью по стенкам; Брауни с шоколадной шапкой; Ореховый бархат с ореховой.'],
+ [A]:['Запомни цвет','Тапиока → вкус → молоко и лёд (если холодный) → матча.','Клубничная и белый шоколад = зелёная; ваниль = синяя; банан = розовая. Сырная шапка только у белого шоколада.'],
+ [B]:['Два фруктовых молочных чая','Манго и малина: тапиока → сироп 10 → пюре 40 → молоко пол стакана → жасмин → перемешать.','Таро и какао имеют отдельные схемы со взбиванием.'],
+ [L]:['Базовая формула','Джусболлы → вкус → сок лимона 20 → кандурин (если нужен) → лёд → минералка.','Дракон, розовый кактус и лимон-черника: пол стакана минералки, перемешать и добавить цветную матчу. 4 новинки: ягода + вкус 50 + лимон 20 + кандурин.'],
+ [T]:['Запомни основу','Листовой чай = жасмин. Чаще всего сок лимона 20, фруктовая часть 50.','Жасмин-малина: тапиока вместо джуса, горячий без лимона. Тропический бум имеет ананас 20, маракуйю 30, чиа и цитрусы.'],
+ [S]:['Одна схема на все 4','Тапиока → вкус → лёд 3 кубика или без льда → соответствующая смесь → звёздочки.','Kitty: попкорн + ваниль. Monkey: карамель + банан. Flamingo: клубника + белый шоколад. Choco Teddy: шок печенье + шоколад.']
+};
+function learn(){let g=filter==='Все'?C:filter;app.innerHTML='<div class="panel"><h2>Учимся группами</h2><p class="muted">Читай не каждый рецепт отдельно, а общую схему и отличия.</p>'+filters()+'<div class="rule"><h3>'+rules[g][0]+'</h3><p>'+rules[g][1]+'</p><p class="muted tiny">'+rules[g][2]+'</p></div><div class="row"><button class="primary" data-train="'+g+'">Приготовить эти напитки</button><button data-nextgroup="'+g+'">Следующая группа</button></div></div><div class="grid">'+recipeTiles(DATA.filter(d=>d.group===g))+'</div>'}
+function recipeTiles(data){return [...new Set(data.map(d=>d.name))].map(n=>{const vs=data.filter(d=>d.name===n),d=vs[0];return '<article class="recipe" data-recipe="'+d.id+'"><div class="row between"><h3>'+title(d)+'</h3></div><div class="muted tiny">'+escapeHTML(d.group)+'</div><div class="variant"><select aria-label="Вариант '+title(d)+'" data-variant>'+vs.map(v=>'<option value="'+v.id+'">'+sizeLabel(v.size)+' · '+tempLabel(v.temp)+'</option>').join('')+'</select></div><div data-recipebody>'+list(d)+'</div></article>'}).join('')}
+function menu(){const data=pool().filter(d=>d.name.toLowerCase().includes(query.toLowerCase()));app.innerHTML='<div class="panel"><h2>Справочник</h2><input class="search" id="search" placeholder="Найти напиток" value="'+escapeHTML(query)+'" aria-label="Найти напиток">'+filters()+'<span class="muted tiny">'+new Set(data.map(d=>d.name)).size+' напитков</span></div><div id="results" class="grid">'+recipeTiles(data)+'</div>'}
+function priorities(data){return shuffle(data).sort((a,b)=>grade(a)-grade(b))}
+let recallText='',recallResult=null,recallCorrect=0,roundRetries={};
+function startCards(mode='all'){cardMode=mode;let data=trainingPool();if(mode==='weak')data=data.filter(d=>grade(d)<2);cardQueue=priorities(data);cardTotal=cardQueue.length;cardCount=0;recallCorrect=0;roundRetries={};nextCard()}
+let tray=[], bank=[], pending='', trayExpanded=false;
+function scrollMobileTop(){if(window.matchMedia('(max-width: 620px)').matches)window.scrollTo(0,0)}
+function nextCard(){card=cardQueue.shift()||null;revealed=false;recallText='';recallResult=null;tray=[];pending='';trayExpanded=false;bank=card?ingredientBank(card):[];render();scrollMobileTop()}
+const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[–—]/g,'-').replace(/[^а-яa-z0-9/ .-]/g,' ').replace(/\s+/g,' ').trim();
+const aliases={
+ 'тапиока':['тапиоки','шарики тапиоки'],
+ 'сырная шапка':['сырная пенка','сырная пена','шапка сырная'],
+ 'кофейная шапка':['кофейная пенка','шапка кофейная'],
+ 'ореховая шапка':['шапка ореховая'],
+ 'шоколадная шапка':['шапка шоколадная'],
+ 'горячее молоко':['молоко','гор молоко','молоко горячее','горяч молоко'],
+ 'холодное молоко':['молоко','хол молоко','молоко холодное','холод молоко'],
+ 'сок лимона':['лимонный сок','лимон'],
+ 'минералка':['минеральная вода','газ вода','газировка','минеральная'],
+ 'джус ягода':['джус ягоды','джусболлы ягода','джусболы ягода'],
+ 'джус личи':['джусболлы личи','джусболы личи'],
+ 'джус маракуйя':['джус маракуйи','джусболлы маракуйя','джусболы маракуйя'],
+ 'пюре маракуйя':['пюре маракуйи'],
+ 'чай жасмин':['жасмин','жасминовый чай','чай жасминовый'],
+ 'горячий чай жасмин':['жасмин','чай жасмин','горячий жасмин','жасмин горячий'],
+ 'холодный чай жасмин':['жасмин','чай жасмин','холодный жасмин','жасмин холодный'],
+ 'топпинг белый шок':['белый шок','белый шоколад','топпинг белый шоколад'],
+ 'сироп шок печенье':['шок печенье','шоколадное печенье','сироп шоколадное печенье'],
+ 'сироп наткрекер':['наткрекер','нат крекер'],
+ 'топпинг карамель по стенкам':['карамель по стенкам','карамель стенки','топпинг карамель стенки'],
+ 'карамельный соус':['топпинг карамель','соус карамель'],
+ 'топпинг карамель':['карамельный соус','соус карамель'],
+ 'посыпать корицей':['корица','посыпка корица'],
+ 'посыпать печеньем':['печенье','посыпка печенье'],
+ 'посыпать какао':['какао посыпка','посыпка какао'],
+ 'семена чиа':['чиа'],
+ 'ветка розмарина':['розмарин'],
+ 'воздушный рис':['рис'],
+ 'в питчер смесь таро':['смесь таро','таро','порошок таро'],
+ 'залить в стакан':['залить','перелить в стакан'],
+ 'звездочки':['звезды','звездочки украшение'],
+ 'перемешать':['смешать','перемешиваем'],
+ 'взбить':['взбивание'],
+ 'греть':['нагреть','подогреть'],
+ 'горячий':['горячий чай','горячая подача']
+};
+function nameMatches(input,expected){let a=norm(input),b=norm(expected);if(a===b)return true;if((aliases[b]||[]).map(norm).includes(a))return true;if(b.startsWith('сироп ')&&a===b.slice(6))return true;if(b.startsWith('топпинг ')&&a===b.slice(8))return true;if(b.endsWith(' матча')&&a==='матча '+b.split(' ')[0])return true;if(a===b.replace(/-/g,' '))return true;return false}
+function amountNorm(a){a=norm(a).replace(/(миллилитров|миллилитра|миллилитр|граммов|грамма|грамм|мл|гр|г)$/, '').trim().replace(/полстакана|половина стакана|1\/2 стакана|0[.]5 стакана/g,'пол стакана').replace(/ложки|ложек|ложку/g,'ложка').replace(/долек|долька|дольку/g,'дольки').replace(/кубиков|кубик/g,'кубика').replace(/1\/3 порции/,'1/3');return a}
+function doseMatches(actual,expected){const a=amountNorm(actual),b=amountNorm(expected);if(!b)return true;if(b==='3 кубика или без льда')return ['3','3 кубика','0','без льда','3 кубика или без льда'].includes(a);if(a===b)return true;if(/^\d+ (ложка|дольки)$/.test(b)&&a===b.split(' ')[0])return true;return false}
+function parseRecall(text){return text.split(/[\n;,]+/).map(x=>x.trim().replace(/^\s*\d+[.)]\s*/, '')).filter(Boolean).flatMap(raw=>{let line=raw.replace(/\s*[:=|]\s*(?=\d|пол|без)/i,' ');let m=line.match(/^(.*?)\s+(\d+\s*\/\s*\d+(?:\s*порции)?|\d+(?:\s*(?:кубик(?:а|ов)?(?:\s*или\s*без\s*льда)?|ложк(?:а|и|у|ек)|дольк(?:а|и|у)|мл|грамм(?:ов|а)?|гр|г))?|пол\s*стакана|половина стакана|без льда|0[.]5 стакана)$/iu);if(m)return [{name:m[1].trim(),amount:m[2].trim(),raw}];if(/^без льда$/i.test(line))return [{name:'Лёд',amount:'без льда',raw}];return [{name:line,amount:'',raw}]})}
+function evaluateRecall(d,text){let entered=parseRecall(text),used=new Set(),matched=[],missing=[],wrongDose=[],extra=[];for(let i=0;i<entered.length;i++){let x=entered[i];let k=d.steps.findIndex((s,j)=>!used.has(j)&&nameMatches(x.name,s.name));if(k<0){extra.push(x);continue}used.add(k);matched.push({index:k,input:x,step:d.steps[k]});if(!doseMatches(x.amount,d.steps[k].amount))wrongDose.push({input:x,step:d.steps[k]})}d.steps.forEach((s,i)=>{if(!used.has(i))missing.push(s)});let order=matched.every((m,i)=>i===0||m.index>matched[i-1].index);return {entered,matched,missing,wrongDose,extra,order,correct:!missing.length&&!extra.length&&!wrongDose.length&&order}}
+function checkRecall(skip=false){if(!card||recallResult)return;recallText=tray.map(s=>[s.name,s.amount].filter(Boolean).join(' ')).join('\n');if(!skip&&!tray.length)return;recallResult=evaluateRecall(card,recallText);for(const item of recallResult.matched){if(!item.step.amount && item.input.amount){recallResult.wrongDose.push(item);recallResult.correct=false}}if(skip)recallResult.correct=false;const ok=recallResult.correct;let prev=store.recall[card.id]||{level:0,seen:0};store.recall[card.id]={level:ok?Math.min(2,Math.max(0,prev.level)+1):-1,seen:prev.seen+1};if(ok)recallCorrect++;else {let tries=roundRetries[card.id]||0;if(tries<2){roundRetries[card.id]=tries+1;cardQueue.splice(Math.min(cardQueue.length,4+Math.floor(Math.random()*4)),0,card)}}cardCount++;save();render();scrollMobileTop()}
+function renderRecallResult(){let r=recallResult;if(!r)return '';let n=r.matched.length-r.wrongDose.length;return '<div role="status" class="result-head '+(r.correct?'':'error')+'"><h3>'+(r.correct?'✓ Заказ приготовлен правильно':'Есть что исправить')+'</h3><span>'+n+' из '+card.steps.length+' шагов с верной дозировкой'+(!r.order?' · нарушен порядок':'')+'</span></div><ul class="feedback-list">'+r.matched.map(m=>{let bad=r.wrongDose.some(x=>x.input===m.input);return '<li><span class="status-icon" style="color:'+(bad?'#a62c2c':'#326a39')+'">'+(bad?'×':'✓')+'</span><div><b>'+escapeHTML(m.step.name)+'</b>'+(bad?' <span class="muted">· '+escapeHTML(m.input.amount||'доза не указана')+' → <b>'+escapeHTML(m.step.amount||'количество не указано')+'</b></span>':m.step.amount?' <span class="muted">· '+escapeHTML(m.step.amount)+'</span>':'')+'</div></li>'}).join('')+r.missing.map(m=>'<li><span class="status-icon" style="color:#a62c2c">+</span><div>Пропущено: <b>'+escapeHTML(m.name)+'</b> '+escapeHTML(m.amount)+'</div></li>').join('')+r.extra.map(x=>'<li><span class="status-icon" style="color:#a62c2c">×</span><div>Лишний или нераспознанный шаг: <b>'+escapeHTML(x.raw)+'</b></div></li>').join('')+'</ul>'+(!r.order?'<p class="notice">Состав указан в другом порядке. Сверь последовательность ниже.</p>':'')+'<details class="answer-key" '+(!r.correct?'open':'')+'><summary>Правильный рецепт</summary><div class="answer">'+list(card)+'</div></details><div class="recall-actions round-actions"><button class="primary" data-nextcard>Следующий заказ</button></div>'}
+function cards(){if(!card){let total=trainingPool().length,weak=trainingPool().filter(d=>grade(d)<2).length;app.innerHTML='<div class="panel"><h2>'+(cardCount?'Раунд закончен':'Приготовь заказ')+'</h2><p>'+(cardCount?'Правильно: '+recallCorrect+' из '+cardCount+' попыток. Повтори неосвоенные заказы после перерыва.':'Тебе дадут название, размер и температуру. Выбери ингредиенты и дозировки по порядку, а тренажёр проверит ответ.')+'</p>'+filters()+'<div class="row"><button class="primary" data-startcards="all" '+(!total?'disabled':'')+'>Все заказы ('+total+')</button><button data-startcards="weak" '+(!weak?'disabled':'')+'>Не освоенные ('+weak+')</button></div><p class="muted tiny">Два правильных воспроизведения подряд = освоено. Ошибки возвращаются в очередь. Какао пока только в справочнике: часть техкарты не читается.</p></div>';return}
+app.innerHTML='<div class="panel round-panel"><div class="round-ticket"><div class="row between round-header"><span class="stage">Заказ '+(cardCount+(recallResult?0:1))+' · осталось '+(cardQueue.length+(recallResult?0:1))+'</span><button data-stop="cards">Завершить раунд</button></div><div class="progress"><div style="width:'+Math.min(100,100*cardCount/Math.max(cardTotal,cardCount+cardQueue.length+(recallResult?0:1)))+'%"></div></div><div class="recall-head"><span class="muted tiny">'+escapeHTML(card.group)+'</span><h2>'+title(card)+'</h2><div>'+tags(card)+'</div></div></div>'+(recallResult?'<div class="desktop-answer"><label class="entry-label">Твой ответ</label><textarea class="entry" readonly>'+escapeHTML(recallText)+'</textarea></div>'+renderRecallResult():assemble())+'</div>'}
+function ingredientBank(drink){
+  const required=drink.steps.map(step=>step.name);
+  const related=DATA.filter(other=>other.group===drink.group).flatMap(other=>other.steps.map(step=>step.name));
+  const alternatives=[...new Set(related)].filter(name=>required.every(expected=>!nameMatches(name,expected)));
+  return shuffle([...new Set([...required,...shuffle(alternatives).slice(0,4)])]);
+}
+function doseChoices(name){
+  const known=[...new Set(DATA.filter(d=>d.group===card.group).flatMap(d=>d.steps.filter(s=>s.name===name).map(s=>s.amount)).filter(Boolean))];
+  if(!known.length)return [];
+  if(known.every(x=>/^\d+( мл)?$/.test(x))){
+    const unit=name==='Эспрессо'?' мл':'';
+    return ['5','10','15','20','30','40','50'].map(n=>n+unit).concat(['По техкарте без количества']);
+  }
+  if(known.includes('3 кубика или без льда'))return ['По техкарте без количества','1 кубик','3 кубика или без льда','5 кубиков'];
+  if(known.includes('пол стакана'))return ['По техкарте без количества','1/3 стакана','пол стакана','полный стакан'];
+  if(known.includes('1/3 порции'))return ['По техкарте без количества','1/3 порции','1/2 порции','2 порции'];
+  return ['По техкарте без количества',...(/дольки/.test(known[0])?['1 долька','2 дольки','3 дольки']:['1 ложка','2 ложки','3 ложки'])];
+}
+function putStep(name,amount=''){
+  const hadPending=!!pending;
+  tray.push({name,amount:amount==='По техкарте без количества'?'':amount});
+  pending='';
+  render();
+  if(hadPending)scrollMobileTop();
+}
+function assemble(){
+  const chosen=tray.map((step,i)=>'<li><span>'+escapeHTML(step.name)+'</span><b class="amount">'+escapeHTML(step.amount)+'</b><button data-remove="'+i+'" aria-label="Убрать шаг '+(i+1)+'">×</button></li>').join('');
+  const last=tray[tray.length-1];
+  const compact=last?'<div class="tray-last"><span>'+escapeHTML(last.name)+(last.amount?' · '+escapeHTML(last.amount):'')+'</span><button data-remove="'+(tray.length-1)+'" aria-label="Убрать последний ингредиент">×</button></div>':'<p class="muted">Выбери первый ингредиент.</p>';
+  const choices=pending?doseChoices(pending):bank;
+  const numericChoices=pending&&choices.filter(x=>/^\d+( мл)?$/.test(x)).length>3;
+  return '<div class="answer tray-desktop"><h3>Твой стакан</h3>'+(chosen?'<ol>'+chosen+'</ol>':'<p class="muted">Выбери первый ингредиент.</p>')+'</div>'+
+    '<div class="answer tray-mobile"><div class="row between"><h3>Твой стакан <span class="muted tiny">· '+tray.length+'</span></h3>'+(tray.length>1?'<button class="tray-toggle" data-tray-toggle aria-expanded="'+trayExpanded+'">'+(trayExpanded?'Свернуть':'Все ингредиенты')+'</button>':'')+'</div>'+(trayExpanded&&chosen?'<ol>'+chosen+'</ol>':compact)+'</div>'+
+    '<h3 class="ingredient-title">'+(pending?'Сколько добавить? '+escapeHTML(pending):'Что добавить?')+'</h3>'+
+    '<div class="filter ingredient-options '+(numericChoices?'numeric-options':pending?'dose-options':'')+'">'+choices.map((x,i)=>'<button data-pick="'+i+'">'+escapeHTML(x)+'</button>').join('')+'</div>'+
+    (pending?'<div class="round-actions"><button data-back>Назад к ингредиентам</button></div>':'<div class="row round-actions"><button class="primary" data-checkrecall '+(!tray.length?'disabled':'')+'>Подать заказ</button><button data-skiprecall>Посмотреть рецепт</button></div>');
+}
+const numeric=['5','10','15','20','30','40','50','60'];
+const allIngredients=[...new Set(DATA.flatMap(d=>d.steps.map(s=>s.name)))];
+function makeQuestions(d){
+ if(d.name.toLowerCase().includes('какао'))return [];
+ const qs=[];const numbers=d.steps.filter(s=>s.amount&&/^\d+( мл)?$/.test(s.amount));
+ for(const s of numbers){let suffix=s.amount.endsWith(' мл')?' мл':'';let opts=shuffle(numeric.filter(n=>n+suffix!==s.amount)).slice(0,3).map(n=>n+suffix);qs.push({d,type:'dose',prompt:'Какая дозировка у ингредиента «'+s.name+'»?',answer:s.amount,opts:shuffle([s.amount,...opts]),key:d.id+':dose:'+s.name})}
+ const ingredients=d.steps.map(step=>step.name);
+ function ask(role,prompt,answer,choices){
+   const alternatives=shuffle([...new Set(choices)].filter(choice=>choice!==answer));
+   if(!alternatives.length)return;
+   qs.push({d,type:'ingredient',prompt,answer,opts:shuffle([answer,...alternatives.slice(0,3)]),key:d.id+':ingredient:'+role});
+ }
+ const syrups=ingredients.filter(name=>name.startsWith('Сироп ')).map(name=>name.slice(6));
+ const flavors=allIngredients.filter(name=>name.startsWith('Сироп ')).map(name=>name.slice(6));
+ if(syrups.length===1)ask('syrup','Какой сироп нужен?',syrups[0],flavors);
+ if(syrups.length>1){
+   const answer=syrups.join(' + ');
+   const pairs=flavors.filter(f=>!syrups.includes(f)).flatMap(f=>syrups.map(keep=>keep+' + '+f));
+   ask('syrups','Какие сиропы нужны вместе?',answer,pairs);
+ }
+ if(syrups.length>1 || [C,L].includes(d.group)){
+   ask('count','Сколько разных сиропов в этом напитке?',String(syrups.length),['0','1','2','3']);
+ }
+ const roles=[
+   ['cap','Какую шапку добавить?',/шапка$/i,'Без шапки'],
+   ['topping','Какой топпинг нужен?',/^Топпинг |^Карамельный соус$/,'Без топпинга'],
+   ['matcha','Какую матчу добавить?',/ матча$/i,''],
+   ['pearls','Какие шарики добавить?',/^Джус |^Тапиока$/,''],
+   ['puree','Какое пюре добавить?',/^Пюре /,''],
+   ['base','Какую фруктовую основу добавить?',/^Основа /,''],
+   ['mix','Какую смесь использовать?',/смесь/i,'']
+ ];
+ for(const [role,prompt,pattern,absent] of roles){
+   const selected=ingredients.filter(name=>pattern.test(name));
+   if(!selected.length && !(role==='cap' && d.group===C))continue;
+   if(role==='pearls' && ![L,T].includes(d.group))continue;
+   const choices=allIngredients.filter(name=>pattern.test(name) && !(role==='topping' && (name==='Карамельный соус'||name==='Топпинг карамель по стенкам')));
+   const label=name=>role==='topping' && /карамел/i.test(name)?'Топпинг карамель':name;
+   if(selected.length<=1)ask(role,prompt,selected.length?label(selected[0]):absent,absent?[...choices.map(label),absent]:choices);
+ }
+ return qs;
+}
+const QUESTIONS=DATA.flatMap(makeQuestions);
+function startQuiz(kind='mixed',weak=false){quizKind=kind;let data=QUESTIONS.filter(q=>(filter==='Все'||q.d.group===filter)&&(kind==='mixed'||kind===q.type));if(weak)data=data.filter(q=>store.quiz[q.key]?.wrong>0);let prioritized=shuffle(data).sort((a,b)=>((store.quiz[b.key]?.wrong||0)-(store.quiz[a.key]?.wrong||0))||((store.quiz[a.key]?.right||0)-(store.quiz[b.key]?.right||0)));quizQueue=prioritized.slice(0,Math.min(30,prioritized.length));quizTotal=quizQueue.length;quizCount=0;quizCorrect=0;nextQuiz()}
+function nextQuiz(){question=quizQueue.shift()||null;answered=false;render();scrollMobileTop()}
+let selected=null;
+function quiz(){
+ if(!question){app.innerHTML='<div class="panel"><h2>'+(quizCount?'Результат раунда':'Быстрый тест')+'</h2>'+(quizCount?'<div class="stat"><b>'+quizCorrect+'/'+quizCount+'</b><small>правильных с учётом повторов</small></div>':'<p>В каждом раунде до 30 вопросов. После ошибки появится правильный рецепт, а вопрос вернётся позже.</p>')+filters()+'<div class="row"><button class="primary" data-startquiz="mixed">Всё вперемешку</button><button data-startquiz="dose">Дозировки</button><button data-startquiz="ingredient">Состав напитка</button><button data-startquiz="weak">Повторить ошибки</button></div><p class="muted tiny">Выбирай ответ одним нажатием. Полный рецепт тренируй в заказах.</p></div>';return}
+ const q=question,d=q.d;app.innerHTML='<div class="panel round-panel quiz-panel"><div class="round-ticket"><div class="row between round-header"><span class="stage">Вопрос '+(quizCount+(answered?0:1))+' · осталось '+(quizQueue.length+(answered?0:1))+'</span><button data-stop="quiz">Завершить раунд</button></div><div class="progress"><div style="width:'+Math.min(100,100*quizCount/Math.max(quizTotal,quizCount+quizQueue.length+1))+'%"></div></div><h2 class="quiz-drink">'+title(d)+'</h2><div>'+tags(d)+'</div></div><h3 class="question">'+escapeHTML(q.prompt)+'</h3>'+('<div class="options">'+q.opts.map((s,i)=>'<button '+(answered?'disabled':'')+' data-option="'+i+'" class="'+(answered?(s===q.answer?'correct':s===selected?'wrong':''):'')+'">'+escapeHTML(s)+' <span class="key">'+(i+1)+'</span></button>').join('')+'</div>')+(answered?'<div aria-live="polite" class="feedback '+((q.type==='dose'?doseMatches(selected,q.answer):selected===q.answer)?'ok':'no')+'">'+((q.type==='dose'?doseMatches(selected,q.answer):selected===q.answer)?'Верно!':'Правильный ответ: '+escapeHTML(q.answer))+'</div><div class="answer">'+list(d)+'</div><div class="round-actions"><button class="primary" data-nextquiz>Следующий вопрос <span class="key">Пробел</span></button></div>':'')+'</div>';
+}
+function answerQuiz(i){if(answered||!question||!question.opts[i])return;recordQuiz(question.opts[i])}function recordQuiz(value){if(answered||!question||!String(value).trim())return;selected=String(value).trim();answered=true;let correct=question.type==='dose'?doseMatches(selected,question.answer):selected===question.answer;let s=store.quiz[question.key]||{right:0,wrong:0};if(correct){s.right++;s.wrong=Math.max(0,s.wrong-1);quizCorrect++}else{s.wrong++;if(s.wrong<5)quizQueue.splice(Math.min(quizQueue.length,5),0,question)}store.quiz[question.key]=s;store.attempts++;if(correct)store.correct++;quizCount++;save();render();if(window.matchMedia('(max-width: 620px)').matches){const status=document.querySelector('.feedback');if(status&&status.getBoundingClientRect().bottom>window.innerHeight-90)status.scrollIntoView({block:'center'})}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;let z=b.dataset;
+ if(z.page)setPage(z.page);else if(z.go)setPage(z.go);else if(z.filter){filter=z.filter;card=null;question=null;render()}
+ else if(z.train){page='cards';filter=z.train;startCards()}else if(z.nextgroup){let i=groups.indexOf(z.nextgroup);filter=groups[(i+1)%groups.length];render()}
+ else if(z.startcards)startCards(z.startcards);else if('checkrecall'in z)checkRecall();else if('skiprecall'in z)checkRecall(true);else if('nextcard'in z)nextCard();else if('pick'in z){
+    if(pending)putStep(pending,doseChoices(pending)[Number(z.pick)]);
+    else {const name=bank[Number(z.pick)];if(doseChoices(name).length){pending=name;trayExpanded=false;render();scrollMobileTop()}else putStep(name)}
+ }else if('trayToggle'in z){trayExpanded=!trayExpanded;render()}else if('back'in z){pending='';render();scrollMobileTop()}else if('remove'in z){tray.splice(Number(z.remove),1);render()}
+ else if(z.startquiz)startQuiz(z.startquiz==='weak'?'mixed':z.startquiz,z.startquiz==='weak');else if('option'in z)answerQuiz(Number(z.option));else if('nextquiz'in z)nextQuiz();
+ else if(z.stop){if(z.stop==='cards'){card=null;cardQueue=[]}else{question=null;quizQueue=[]}render();scrollMobileTop()}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='dose-form'){e.preventDefault();recordQuiz(document.querySelector('#quiz-dose').value)}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-variant]')){const d=DATA[Number(e.target.value)];e.target.closest('.recipe').querySelector('[data-recipebody]').innerHTML=list(d)}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;document.querySelector('#results').innerHTML=recipeTiles(pool().filter(d=>d.name.toLowerCase().includes(query.toLowerCase())))}});
+document.addEventListener('keydown',e=>{if(page==='cards'&&card&&!recallResult&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();checkRecall();return}if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(page==='cards'&&card){if(recallResult&&e.code==='Space'){e.preventDefault();nextCard()}}else if(page==='quiz'&&question){if(!answered&&['1','2','3','4'].includes(e.key))answerQuiz(Number(e.key)-1);else if(answered&&e.code==='Space'){e.preventDefault();nextQuiz()}}});
+render();
+</script></body></html>
